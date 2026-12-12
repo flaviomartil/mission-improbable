@@ -1,0 +1,30 @@
+{
+  "name": "mission-improbable",
+  "version": "0.1.0",
+  "description": "Neurosymbolic mission planner, RCPSP scheduler, and local subgraph repair engine for resilient agent workflows.",
+  "author": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/himanshu5trpth/mission-improbable",
+  "repository": "https://github.com/himanshu5trpth/mission-improbable",
+  "keywords": [
+    "neurosymbolic-ai",
+    "automated-planning",
+    "rcpsp",
+    "workflow-repair",
+    "mcp",
+    "json-ld"
+  ],
+  "skills": [
+    "./skills/mission",
+    "./skills/mission-improbable"
+  ],
+  "mcpServers": {
+    "mission-improbable": {
+      "command": "python",
+      "args": ["-m", "mission_improbable.cli", "mcp"]
+    }
+  }
+}

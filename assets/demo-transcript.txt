@@ -1,0 +1,50 @@
+$ mission doctor
+mission-improbable v0.1.0 // doctor
+  Python:         3.11.18
+  Workspace Root: C:\Users\himan\PycharmProjects\Here I make my Skills\mission-improbable\gh
+  Read-Only Gate: ON (safe default)
+  Status:         Pigeon headset calibrated. Checklists untangled. Ready to survive reality.
+
+$ mission check
+Reality Check: PASS (Reality check survived)
+  Active DAG Steps (7): env_lock, lit_fetch, primary_api_ds, schema_parse, baseline_eval, ablation_suite, receipt_verify
+  Fallback OR-Branches: {'dataset_source': ['mirror_local_ds']}
+
+$ mission plan
+Plan B Factory // CPM & RCPSP Schedule (demo-benchmark-42)
+  Makespan:      53.667m (deadline: 75.0m)
+  Total Cost:    55.0 (budget: 60.0)
+  Critical Path: lit_fetch -> primary_api_ds -> baseline_eval -> ablation_suite -> receipt_verify
+  Feasible:      True
+    - env_lock         [ 0.0m ..  5.0m] slack=1.0m
+    - lit_fetch        [ 0.0m ..  6.0m] slack=0.0m
+    - primary_api_ds   [ 6.0m .. 20.3m] slack=0.0m
+    - schema_parse     [ 6.0m .. 14.0m] slack=6.3m
+    - baseline_eval    [20.3m .. 35.5m] slack=0.0m
+    - ablation_suite   [35.5m .. 47.7m] slack=0.0m
+    - receipt_verify   [47.7m .. 53.7m] slack=0.0m
+
+$ mission --dry-run demo
+MISSION IMPROBABLE // Benchmark Replication: Neurosymbolic Paper #42  [REPAIRED_COMPLETED] (DRY-RUN)
+Mission ID: demo-benchmark-42 | Digest: a3ff7cdcccdd... | Hash-Chain: VERIFIED
+
+Plan B Factory // Local Subgraph Repair
+  Failure:   primary_api_ds -> checksum_mismatch
+  Fallback:  mirror_local_ds (swapped cleanly; zero wasted upstream work)
+  Preserved: env_lock, lit_fetch
+  Makespan:  53.667m -> 49.501m | Cost: 55.0 -> 52.0
+
+Active RCPSP Schedule
+  STEP ID           START    END     DUR   COST  CRITICAL  STATUS
+  env_lock           0.0m    5.0m   5.0m    3.0           COMPLETED
+  lit_fetch          0.0m    6.0m   6.0m    4.0     *     COMPLETED
+  mirror_local_ds    6.0m   16.2m  10.2m    9.0     *     COMPLETED
+  schema_parse       6.0m   14.0m   8.0m    6.0           COMPLETED
+  baseline_eval     16.2m   31.3m  15.2m   14.0     *     COMPLETED
+  ablation_suite    31.3m   43.5m  12.2m   11.0     *     COMPLETED
+  receipt_verify    43.5m   49.5m   6.0m    5.0     *     COMPLETED
+
+Critical Path: lit_fetch -> mirror_local_ds -> baseline_eval -> ablation_suite -> receipt_verify (Makespan: 49.501m | Cost: 52.0)
+
+Acceptance Receipts
+  [PASS] AC-1: Benchmark replication metrics and ablation table verified with deterministic receipts.

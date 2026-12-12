@@ -1,0 +1,63 @@
+{
+  "mission_id": "example-ci-release",
+  "title": "Zero-Downtime Release & Smoke Verification",
+  "goal": "Build, test, and verify release artifacts with a fallback mirror registry.",
+  "initial_facts": ["repo_clean"],
+  "resources": [
+    {"name": "runner", "kind": "renewable", "capacity": 2.0, "unit": "workers"},
+    {"name": "net_bw", "kind": "renewable", "capacity": 1.0, "unit": "links"}
+  ],
+  "steps": [
+    {
+      "step_id": "unit_tests",
+      "title": "Run Unit Test Suite",
+      "phase": "verify",
+      "preconditions": ["repo_clean"],
+      "effects": ["tests_passed"],
+      "duration": {"min_t": 3.0, "mode_t": 5.0, "max_t": 7.0},
+      "cost": 2.0,
+      "resources": {"runner": 1.0}
+    },
+    {
+      "step_id": "push_primary",
+      "title": "Push to Primary Registry",
+      "phase": "publish",
+      "preconditions": ["tests_passed"],
+      "effects": ["artifact_published"],
+      "duration": {"min_t": 2.0, "mode_t": 4.0, "max_t": 6.0},
+      "cost": 3.0,
+      "resources": {"net_bw": 1.0},
+      "branch_group": "registry_target",
+      "is_fallback": false
+    },
+    {
+      "step_id": "push_mirror",
+      "title": "Push to Mirror Registry",
+      "phase": "publish",
+      "preconditions": ["tests_passed"],
+      "effects": ["artifact_published"],
+      "duration": {"min_t": 3.0, "mode_t": 5.0, "max_t": 8.0},
+      "cost": 4.0,
+      "resources": {"net_bw": 1.0},
+      "branch_group": "registry_target",
+      "is_fallback": true
+    }
+  ],
+  "edges": [
+    ["unit_tests", "push_primary"],
+    ["unit_tests", "push_mirror"]
+  ],
+  "hyperedges": [],
+  "acceptance": [
+    {
+      "criterion_id": "AC-REL-1",
+      "description": "Tests passed and artifact published within budget.",
+      "required_facts": ["tests_passed", "artifact_published"],
+      "max_cost": 10.0,
+      "max_makespan": 15.0
+    }
+  ],
+  "budget": 10.0,
+  "deadline": 15.0,
+  "seed": 42
+}

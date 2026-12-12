@@ -1,0 +1,16 @@
+{
+  "name": "mission-improbable-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "plugins": [
+    {
+      "name": "mission-improbable",
+      "description": "Plans are easy. Surviving reality is harder. Neurosymbolic DAG+OR planning, CPM/RCPSP scheduling, and local subgraph repair.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

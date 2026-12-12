@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mission-improbable"
+version = "0.1.0"
+description = "Neurosymbolic mission planner, RCPSP scheduler, and local subgraph repair engine for resilient agent workflows."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Himanshu Tripathi" }
+]
+keywords = [
+  "neurosymbolic-ai",
+  "automated-planning",
+  "rcpsp",
+  "workflow-repair",
+  "mcp",
+  "json-ld",
+  "agent-skills"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+solvers = ["ortools>=9.9"]
+
+[project.scripts]
+mission = "mission_improbable.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
